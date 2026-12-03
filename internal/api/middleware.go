@@ -31,17 +31,15 @@ func logRequest(next http.Handler) http.Handler {
 		}
 
 		next.ServeHTTP(wrapped, r)
-		if r.URL.Path != "/styles.css" {
-			timber.DoneSince(
-				start,
-				fmt.Sprintf(
-					"%d [%s] %s %s",
-					wrapped.statusCode,
-					strings.ToLower(http.StatusText(wrapped.statusCode)),
-					r.Method,
-					r.URL.Path,
-				),
-			)
-		}
+		timber.DoneSince(
+			start,
+			fmt.Sprintf(
+				"%d [%s] %s %s",
+				wrapped.statusCode,
+				strings.ToLower(http.StatusText(wrapped.statusCode)),
+				r.Method,
+				r.URL.Path,
+			),
+		)
 	})
 }

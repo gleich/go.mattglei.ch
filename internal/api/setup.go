@@ -16,9 +16,6 @@ func Setup(config conf.Config, clients github.Clients, packages *pkg.Packages) *
 	mux.HandleFunc("POST /github/webhook", func(w http.ResponseWriter, r *http.Request) {
 		webhookEndpoint(w, r, clients, packages)
 	})
-	mux.HandleFunc("GET /styles.css", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "styles.css")
-	})
 
 	server := http.Server{
 		Addr:    ":8000",
