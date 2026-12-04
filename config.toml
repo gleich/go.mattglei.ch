@@ -7,5 +7,6 @@ packages = [
     "scripts",
     "newyear",
     "tlog",
-    "steamlog"
+    "steamlog",
+    "midictrl"
 ]
