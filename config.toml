@@ -6,5 +6,6 @@ packages = [
     "terminal",
     "scripts",
     "newyear",
-    "tlog"
+    "tlog",
+    "steamlog"
 ]
